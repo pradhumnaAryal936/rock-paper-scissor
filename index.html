@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissor</title>
+</head>
+<body>
+    <script>
+        console.log("Hello , World !");
+        function getRandomInt(max){
+            return Math.floor(Math.random() * max);
+        }
+        function getComputerChoice(){
+            let choice = getRandomInt(3);
+            if(choice === 0){
+                return "rock";
+            }
+            else if (choice === 1){
+                return "paper"; 
+            }
+            else{
+                return "scissor";
+            }
+
+        }
+        let computerChoice = getComputerChoice();
+
+        function getHumanChoice(){
+            let choice = prompt("Enter your choice : " , "rock");
+            return choice ;
+        }
+        let HumanChoice = getHumanChoice();
+        console.log(HumanChoice);
+        
+
+    </script>
+</body>
+</html>

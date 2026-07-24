@@ -7,7 +7,6 @@
 </head>
 <body>
     <script>
-        console.log("Hello , World !");
         function getRandomInt(max){
             return Math.floor(Math.random() * max);
         }
@@ -24,15 +23,60 @@
             }
 
         }
-        let computerChoice = getComputerChoice();
+        
 
         function getHumanChoice(){
             let choice = prompt("Enter your choice : " , "rock");
             return choice ;
         }
-        let HumanChoice = getHumanChoice();
-        console.log(HumanChoice);
         
+
+        let humanScore = 0 ;
+        let computerScore = 0 ;
+
+        function playRound(humanChoice , computerChoice){
+            humanChoice = humanChoice.toLowerCase();
+            if(humanChoice.trim() === "rock" && computerChoice.trim() === "paper"){
+                computerScore++;
+                console.log("You lose! " + computerChoice + " beats " + humanChoice);
+            }
+            else if(humanChoice.trim() === "rock" && computerChoice.trim() === "rock"){
+                console.log("You tie! " + computerChoice + " equals " + humanChoice);
+            }
+            else if(humanChoice.trim() === "rock" && computerChoice.trim() === "scissor"){
+                humanScore++;
+                console.log("You Win! " + humanChoice + " beats " + computerChoice);
+            }
+            else if(humanChoice.trim() === "paper" && computerChoice.trim() === "paper"){
+
+                console.log("You tie! " + computerChoice + " equals " + humanChoice);
+            }
+            else if(humanChoice.trim() === "paper" && computerChoice.trim() === "rock"){
+                humanScore++;
+                console.log("You Win! " + humanChoice + " beats " + computerChoice);
+            }
+            else if(humanChoice.trim() === "paper" && computerChoice.trim() === "scissor"){
+                computerScore++;
+                console.log("You lose! " + computerChoice + " beats " + humanChoice);
+            }
+            else if(humanChoice.trim() === "scissor" && computerChoice.trim() === "paper"){
+                humanChoice++;
+                console.log("You win! " + humanChoice + " beats " + computerChoice);
+            }
+            else if(humanChoice.trim() === "scissor" && computerChoice.trim() === "rock"){
+                computerScore++;
+                console.log("You lose! " + computerChoice + " beats " + humanChoice);
+            }
+            else if(humanChoice.trim() === "scissor" && computerChoice.trim() === "scissor"){
+
+                console.log("You tie! " + computerChoice + " equals " + humanChoice);
+            }
+        }
+        let computerSelection = getComputerChoice();
+        let humanSelection = getHumanChoice();
+        playRound(humanSelection , computerSelection );
+
+
 
     </script>
 </body>

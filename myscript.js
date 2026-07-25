@@ -17,7 +17,7 @@ function getRandomInt(max){
         
 
         function getHumanChoice(){
-            let choice = prompt("Enter your choice : " , "rock");
+            let choice = prompt("Enter your choice (Rock or paper or scissor) : " , "rock");
             return choice ;
         }
         

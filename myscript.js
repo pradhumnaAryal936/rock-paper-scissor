@@ -66,9 +66,11 @@ function getRandomInt(max){
         
 
         function playGame(){
+            let round = 1;
             
             for(let i = 0 ; i < 5 ; i++)
         {
+            console.log("Round " + round++ + ": ");
             let computerSelection = getComputerChoice();
             let humanSelection = getHumanChoice();
             playRound(humanSelection , computerSelection );
@@ -82,9 +84,11 @@ function getRandomInt(max){
         }
 
         let winner = playGame();
+        console.log("WINNER : ");
         if(winner === 1){
             console.log("You win with score " + humanScore);
         }
         else if(winner === 0){
             console.log("Computer win with score " + computerScore);
+            console.log("Better Luck Next Time !");
         }
